@@ -47,7 +47,7 @@ const TAINT_METADATA: Record<
   { ruleId: string; category: string; severity: Severity; cwe: string[]; title: string }
 > = {
   code_injection: {
-    ruleId: 'SEC-TAINT-CMDI',
+    ruleId: 'SEC-TAINT-CODEI',
     category: 'injection',
     severity: 'critical',
     cwe: ['CWE-94'],
@@ -103,7 +103,7 @@ const TAINT_METADATA: Record<
     title: 'Path Traversal via Taint Flow',
   },
   file_inclusion: {
-    ruleId: 'SEC-TAINT-PATH',
+    ruleId: 'SEC-TAINT-INCLUDE',
     category: 'file-ops',
     severity: 'critical',
     cwe: ['CWE-98'],
@@ -117,14 +117,14 @@ const TAINT_METADATA: Record<
     title: 'Insecure Deserialization via Taint Flow',
   },
   buffer_overflow: {
-    ruleId: 'SEC-TAINT-CMDI',
+    ruleId: 'SEC-TAINT-BOF',
     category: 'injection',
     severity: 'high',
     cwe: ['CWE-120'],
     title: 'Buffer Overflow via Taint Flow',
   },
   format_string: {
-    ruleId: 'SEC-TAINT-CMDI',
+    ruleId: 'SEC-TAINT-FMT',
     category: 'injection',
     severity: 'high',
     cwe: ['CWE-134'],

@@ -106,3 +106,17 @@ describe('false-positive reduction (secrets, dev tooling)', () => {
     expect(ids(analyzeTimeoutResilience(ctx(code, 'javascript', 'gulpfile.js')))).not.toContain('OPS-RES-001');
   });
 });
+
+describe('taint rule IDs map to exactly one CWE', () => {
+  it('does not reuse a rule ID across different CWEs (SARIF keeps one CWE per rule ID)', async () => {
+    const { readFileSync } = await import('node:fs');
+    const src = readFileSync('src/scanners/security/index.ts', 'utf-8');
+    const block = src.slice(src.indexOf('const TAINT_METADATA'), src.indexOf('};', src.indexOf('const TAINT_METADATA')));
+    const pairs = [...block.matchAll(/ruleId: '([A-Z-]+)',[\s\S]*?cwe: \['(CWE-\d+)'\]/g)].map((m) => [m[1], m[2]]);
+    const byRule = new Map<string, Set<string>>();
+    for (const [rule, cwe] of pairs) byRule.set(rule, (byRule.get(rule) ?? new Set()).add(cwe));
+    const shared = [...byRule].filter(([, cwes]) => cwes.size > 1).map(([rule]) => rule);
+    expect(pairs.length).toBeGreaterThan(10);
+    expect(shared).toEqual([]);
+  });
+});

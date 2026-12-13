@@ -216,7 +216,7 @@ export function safeReview(req, res) {
       pipe.addScanner(new SecurityScanner());
       const scanRes = await pipe.run({ targetPath: root });
       expect(scanRes.findings.some((f) => f.location.file.endsWith('user.ts') && f.ruleId === 'SEC-TAINT-SQLI' && (f.taintFlow?.length ?? 0) >= 2)).toBe(true);
-      expect(scanRes.findings.some((f) => f.location.file.endsWith('index.php') && f.ruleId === 'SEC-TAINT-PATH')).toBe(true);
+      expect(scanRes.findings.some((f) => f.location.file.endsWith('index.php') && f.ruleId === 'SEC-TAINT-INCLUDE')).toBe(true);
     } finally {
       rmSync(root, { recursive: true, force: true });
     }
