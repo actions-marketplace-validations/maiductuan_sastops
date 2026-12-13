@@ -588,7 +588,7 @@ export function buildSite(options: BuildSiteOptions = {}): BuildSiteSummary {
     },
     {
       q: 'How accurate is SastOps on independent OWASP Benchmarks?',
-      a: 'On unmodified OWASP BenchmarkJava v1.2 (2,740 cases), SastOps achieves an +86.82% Youden Score (86.82% TPR at 0.00% FPR). On OWASP BenchmarkPython v0.1 (1,230 cases), it achieves a +68.90% score (69.73% TPR at 0.83% FPR).',
+      a: 'On unmodified OWASP BenchmarkJava v1.2 (2,740 cases), SastOps achieves an +86.82% Youden Score (86.82% TPR at 0.00% FPR). On OWASP BenchmarkPython v0.1 (1,230 cases), it achieves a +71.10% score (71.93% TPR at 0.83% FPR).',
     },
     {
       q: 'How can AI coding agents like Claude Code, Cursor, or Copilot use SastOps?',
@@ -620,7 +620,7 @@ npx sastops scan . --scanners security,ops,cve --deep --format sarif --output sa
 
       <div class="grid">
         <div class="card"><div class="card-val">86.82%</div><div class="card-lbl">OWASP BenchmarkJava v1.2 Score (0.00% FPR)</div></div>
-        <div class="card"><div class="card-val">68.90%</div><div class="card-lbl">OWASP BenchmarkPython v0.1 Score (0.83% FPR)</div></div>
+        <div class="card"><div class="card-val">71.10%</div><div class="card-lbl">OWASP BenchmarkPython v0.1 Score (0.83% FPR)</div></div>
         <div class="card"><div class="card-val">${rules.length} Rules</div><div class="card-lbl">Built-in Security, Operations &amp; Quality Rules</div></div>
         <div class="card"><div class="card-val">0 Servers</div><div class="card-lbl">Runs locally or in CI via npx / GitHub Action</div></div>
       </div>
@@ -703,7 +703,7 @@ npx sastops scan . --scanners security,ops,cve --deep --format sarif --output sa
       '',
       '- Quickstart: `npx sastops scan .`',
       '- OWASP BenchmarkJava v1.2: 86.82% Score (0.00% FPR across 2,740 cases)',
-      '- OWASP BenchmarkPython v0.1: 68.90% Score (0.83% FPR across 1,230 cases)',
+      '- OWASP BenchmarkPython v0.1: 71.10% Score (0.83% FPR across 1,230 cases)',
       `- GitHub: ${REPO_URL}`,
       `- npm: ${NPM_URL}`,
       '',
@@ -763,7 +763,7 @@ npx sastops scan . --scanners security,ops,cve --deep --format sarif --output sa
 
   // 3. Benchmarks Page (/benchmarks/index.html + /benchmarks/index.md)
   const benchDesc =
-    'Reproducible SastOps benchmark methodology and OWASP BenchmarkJava (86.82%, 0% FPR) & BenchmarkPython (68.90%, 0.83% FPR) scorecards with pinned commit SHAs and SARIF artifacts.';
+    'Reproducible SastOps benchmark methodology and OWASP BenchmarkJava (86.82%, 0% FPR) & BenchmarkPython (71.10%, 0.83% FPR) scorecards with pinned commit SHAs and SARIF artifacts.';
   const benchBody = `
     <div class="breadcrumbs"><a href="${escapeHtml(normalizeUrl(baseUrl, '/'))}">Home</a> / Benchmarks</div>
     <h1>Reproducible Benchmarks &amp; OWASP Ground-Truth Evaluation</h1>
@@ -775,7 +775,7 @@ npx sastops scan . --scanners security,ops,cve --deep --format sarif --output sa
       <thead><tr><th>Suite</th><th>Cases (Pos / Neg)</th><th>Scan Time</th><th>TPR (Recall)</th><th>FPR</th><th>Youden Score (TPR − FPR)</th><th>Micro F1</th></tr></thead>
       <tbody>
         <tr><td>OWASP BenchmarkJava v1.2</td><td>2,740 (1,415 / 1,325)</td><td>26.8s</td><td>86.82%</td><td>0.00%</td><td>+86.82%</td><td>93.93%</td></tr>
-        <tr><td>OWASP BenchmarkPython v0.1</td><td>1,230 (452 / 778)</td><td>6.3s</td><td>69.73%</td><td>0.83%</td><td>+68.90%</td><td>85.19%</td></tr>
+        <tr><td>OWASP BenchmarkPython v0.1</td><td>1,230 (452 / 778)</td><td>6.3s</td><td>71.93%</td><td>0.83%</td><td>+71.10%</td><td>85.75%</td></tr>
       </tbody>
     </table>
 
@@ -821,7 +821,7 @@ npx tsx scripts/benchmark.ts --suite=repos --lang=javascript,python,go --tools=s
       benchDesc,
       '',
       '- OWASP BenchmarkJava v1.2 (2,740 cases): 86.82% TPR, 0.00% FPR, +86.82% Score, 93.93% F1',
-      '- OWASP BenchmarkPython v0.1 (1,230 cases): 69.73% TPR, 0.83% FPR, +68.90% Score, 85.19% F1',
+      '- OWASP BenchmarkPython v0.1 (1,230 cases): 71.93% TPR, 0.83% FPR, +71.10% Score, 85.75% F1',
       '- Tree-sitter AST languages: JavaScript, TypeScript, Python, Go, Java',
       '- Pattern-heuristic languages: PHP, Ruby, Rust, C, C++, C#, Kotlin, Swift',
       '',
@@ -1017,7 +1017,7 @@ npx tsx scripts/benchmark.ts --suite=repos --lang=javascript,python,go --tools=s
     '',
     '## Core Documentation',
     `- [Overview & Quickstart](${normalizeUrl(baseUrl, '/index.md')}): CLI quickstart, OWASP summary, and FAQ`,
-    `- [Benchmarks & OWASP Scorecards](${normalizeUrl(baseUrl, '/benchmarks/index.md')}): BenchmarkJava v1.2 (86.82% Score, 0% FPR) & BenchmarkPython v0.1 (68.90% Score, 0.83% FPR)`,
+    `- [Benchmarks & OWASP Scorecards](${normalizeUrl(baseUrl, '/benchmarks/index.md')}): BenchmarkJava v1.2 (86.82% Score, 0% FPR) & BenchmarkPython v0.1 (71.10% Score, 0.83% FPR)`,
     `- [Guardrails for AI Coding Agents](${normalizeUrl(baseUrl, '/ai-agents/index.md')}): JSON/SARIF verification for Cursor, Claude Code, Copilot, and CI`,
     `- [Built-in Rules Catalog (${rules.length} Rules)](${normalizeUrl(baseUrl, '/rules/index.md')}): Security, Operations/OOM-Kill, and Quality rule definitions`,
     '',
@@ -1104,7 +1104,7 @@ npx tsx scripts/benchmark.ts --suite=repos --lang=javascript,python,go --tools=s
   <rect x="96" y="275" width="430" height="64" rx="10" fill="#070b16" stroke="#2dd4bf" stroke-width="2"/>
   <text x="122" y="317" fill="#5eead4" font-family="monospace" font-size="28" font-weight="700">$ npx sastops scan .</text>
   <text x="96" y="425" fill="#9fb0d0" font-family="system-ui,sans-serif" font-size="26">OWASP BenchmarkJava v1.2: 86.82% Score (0.00% FPR)</text>
-  <text x="96" y="470" fill="#9fb0d0" font-family="system-ui,sans-serif" font-size="26">OWASP BenchmarkPython v0.1: 68.90% Score (0.83% FPR)</text>
+  <text x="96" y="470" fill="#9fb0d0" font-family="system-ui,sans-serif" font-size="26">OWASP BenchmarkPython v0.1: 71.10% Score (0.83% FPR)</text>
   <text x="96" y="535" fill="#7dd3fc" font-family="system-ui,sans-serif" font-size="24">Apache-2.0 · github.com/maiductuan/sastops · npmjs.com/package/sastops</text>
 </svg>
 `;

@@ -161,7 +161,7 @@ I ran it against the unmodified OWASP benchmarks with strict CWE matching:
 | Benchmark | Cases | TPR | FPR | Score |
 |---|---|---|---|---|
 | OWASP BenchmarkJava v1.2 | 2,740 | 86.82% | 0.00% | +86.82% |
-| OWASP BenchmarkPython v0.1 | 1,230 | 69.73% | 0.83% | +68.90% |
+| OWASP BenchmarkPython v0.1 | 1,230 | 71.93% | 0.83% | +71.10% |
 
 Methodology and the scorer are in the repo, so you can reproduce the numbers: [benchmarks/METHODOLOGY.md](https://github.com/maiductuan/sastops/blob/main/benchmarks/METHODOLOGY.md).
 
