@@ -17,7 +17,7 @@ export class NestUserController {
   @Get('proxy')
   async proxyRequest(@Query('url') url: string) {
     // SSRF in axios call with unsanitized user URL
-    const response = await axios.get(url);
+    const response = await axios.get(url, { timeout: 5000 });
     return response.data;
   }
 }

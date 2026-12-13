@@ -229,7 +229,9 @@ function selectGroundTruthSuites(
 ): GroundTruthSuitePin[] {
   if (suiteOption === 'repos') return [];
   if (suiteOption === 'all') return suites;
-  return suites.filter((s) => s.id === suiteOption);
+  // CLI values are short (`owasp-python`); manifest ids are `owasp-benchmark-python`.
+  const wantedId = suiteOption.replace(/^owasp-/, 'owasp-benchmark-');
+  return suites.filter((s) => s.id === wantedId);
 }
 
 async function runToolsForTarget(options: {
