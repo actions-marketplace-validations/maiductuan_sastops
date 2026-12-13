@@ -200,7 +200,7 @@ export function analyzeResourceLeaks(context: ScanFileContext): Finding[] {
     if (!/\.(?:off|removeListener|removeAllListeners)\s*\(/.test(content)) {
       const listenerMatches = matchPattern(
         content,
-        /\b(?:process|emitter|eventBus|socket)\s*\.\s*(?:on|addListener)\s*\(/g,
+        /\b(?:process|emitter|eventBus)\s*\.\s*(?:on|addListener)\s*\(/g,
       );
       for (const m of listenerMatches) {
         if (shouldSkipMatch(context, m.line, m.column, m.lineContent)) continue;

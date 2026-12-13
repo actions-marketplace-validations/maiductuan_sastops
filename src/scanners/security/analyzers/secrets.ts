@@ -528,7 +528,7 @@ function detectSecretPattern(source: string, filePath: string, pattern: SecretPa
     // Skip example/placeholder values (excluding high-fidelity test keys like AWS keys containing EXAMPLE)
     if (
       !/^(?:AKIA|ASIA|ABIA|ACCA)[0-9A-Z]{16}$/i.test(match.match) &&
-      /(?:example|placeholder|your[_-]|\bchangeme\b|^["']?changeme\d*["']?$|change[_-]me|xxxx|TODO|FIXME|replace[_-]me|dummy)/i.test(match.match)
+      /(?:example|placeholder|your[_-]|\bchangeit\b|\bchangeme\b|^["']?changeme\d*["']?$|change[_-]me|xxxx|TODO|FIXME|replace[_-]me|dummy)/i.test(match.match)
     ) {
       continue;
     }

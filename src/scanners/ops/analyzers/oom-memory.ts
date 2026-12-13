@@ -209,6 +209,8 @@ export function analyzeOomMemory(context: ScanFileContext): Finding[] {
     );
     for (const m of jsOrmMatches) {
       if (shouldSkipMatch(context, m.line, m.column, m.lineContent)) continue;
+      // Options passed through as a variable (`findAll(options)`) cannot be judged statically – skip
+      if (/^\s*(?:\.\.\.)?[a-zA-Z_$][\w$.]*\s*[,)]/.test(m.lineContent.slice(m.column - 1 + m.match.length))) continue;
       const stmtWin = getStatementWindow(lines, m.line, 12);
       if (PAGINATION_OR_BOUND_RE.test(stmtWin)) continue;
       if (

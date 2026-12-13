@@ -120,3 +120,25 @@ describe('taint rule IDs map to exactly one CWE', () => {
     expect(shared).toEqual([]);
   });
 });
+
+describe('false-positive reduction from real-repo scan', () => {
+  it('does not flag socket.on inside a connection handler as a listener leak', async () => {
+    const { analyzeResourceLeaks } = await import('../../src/scanners/ops/analyzers/resource-leaks.js');
+    const code = "app.get('/x', (req, res) => {\n  io.on('connection', (socket) => {\n    socket.on('msg', () => {});\n  });\n});";
+    expect(ids(analyzeResourceLeaks(ctx(code)))).not.toContain('OPS-LEAK-002');
+  });
+  it('still flags process.on inside a request handler', async () => {
+    const { analyzeResourceLeaks } = await import('../../src/scanners/ops/analyzers/resource-leaks.js');
+    const code = "app.get('/x', (req, res) => {\n  process.on('SIGTERM', () => {});\n  res.send('ok');\n});";
+    expect(ids(analyzeResourceLeaks(ctx(code)))).toContain('OPS-LEAK-002');
+  });
+  it('skips findAll(options) but still flags a literal unbounded findMany', async () => {
+    const { analyzeOomMemory } = await import('../../src/scanners/ops/analyzers/oom-memory.js');
+    expect(ids(analyzeOomMemory(ctx('const r = await Target.findAll(options);')))).not.toContain('OPS-OOM-001');
+    expect(ids(analyzeOomMemory(ctx('const u = await prisma.user.findMany({ include: { profile: true } });')))).toContain('OPS-OOM-001');
+  });
+  it('ignores the changeit placeholder password', async () => {
+    const { analyzeSecrets } = await import('../../src/scanners/security/analyzers/secrets.js');
+    expect(ids(analyzeSecrets(ctx('const cfg = { secret: "changeit" };', 'javascript', 'src/app.js')))).not.toContain('SEC-SEC-001');
+  });
+});
