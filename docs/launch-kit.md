@@ -1,6 +1,6 @@
 # SastOps Launch & Distribution Kit (Show HN, Reddit, Dev.to, Awesome Lists)
 
-Use these ready-to-publish templates after GitHub Pages (`https://maiductuan.github.io/sastops/`) and `sastops@2.0.1` on npm are live. All metrics below come directly from verified benchmark runs in this repository.
+Use these ready-to-publish templates after GitHub Pages (`https://maiductuan.github.io/sastops/`) and `sastops@2.0.2` on npm are live. All metrics below come directly from verified benchmark runs in this repository.
 
 ---
 

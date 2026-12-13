@@ -72,9 +72,9 @@ function readPackageVersion(rootDir: string): string {
     const pkg = JSON.parse(readFileSync(join(rootDir, 'package.json'), 'utf-8')) as {
       version?: string;
     };
-    return pkg.version ?? '2.0.1';
+    return pkg.version ?? '2.0.2';
   } catch {
-    return '2.0.1';
+    return '2.0.2';
   }
 }
 
