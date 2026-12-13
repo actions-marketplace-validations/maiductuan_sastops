@@ -2,6 +2,40 @@ import type { LanguageConfig } from '../types/scanner.js';
 
 // ─── Language Configurations ───────────────────────────────────────────────
 
+// Extra JS/TS sinks shared by javascript and typescript (HTTP clients, file access, dynamic code, raw SQL).
+const JS_TS_EXTRA_SINKS: LanguageConfig['taintSinks'] = [
+  { pattern: 'got($TAINTED)', type: 'ssrf', description: 'got() HTTP request' },
+  { pattern: 'got.get($TAINTED)', type: 'ssrf', description: 'got.get() HTTP request' },
+  { pattern: 'got.post($TAINTED)', type: 'ssrf', description: 'got.post() HTTP request' },
+  { pattern: 'needle($TAINTED)', type: 'ssrf', description: 'needle() HTTP request' },
+  { pattern: 'needle.get($TAINTED)', type: 'ssrf', description: 'needle.get() HTTP request' },
+  { pattern: 'needle.post($TAINTED)', type: 'ssrf', description: 'needle.post() HTTP request' },
+  { pattern: 'superagent.get($TAINTED)', type: 'ssrf', description: 'superagent.get() HTTP request' },
+  { pattern: 'superagent.post($TAINTED)', type: 'ssrf', description: 'superagent.post() HTTP request' },
+  { pattern: 'request($TAINTED)', type: 'ssrf', description: 'request() HTTP request' },
+  { pattern: 'axios($TAINTED)', type: 'ssrf', description: 'axios() HTTP request' },
+  { pattern: 'axios.put($TAINTED)', type: 'ssrf', description: 'axios.put() HTTP request' },
+  { pattern: 'axios.delete($TAINTED)', type: 'ssrf', description: 'axios.delete() HTTP request' },
+  { pattern: 'axios.request($TAINTED)', type: 'ssrf', description: 'axios.request() HTTP request' },
+  { pattern: 'http.get($TAINTED)', type: 'ssrf', description: 'http.get() HTTP request' },
+  { pattern: 'https.get($TAINTED)', type: 'ssrf', description: 'https.get() HTTP request' },
+  { pattern: 'undici.request($TAINTED)', type: 'ssrf', description: 'undici.request() HTTP request' },
+  { pattern: 'fs.createReadStream($TAINTED)', type: 'path_traversal', description: 'fs.createReadStream()' },
+  { pattern: 'fs.readFile($TAINTED)', type: 'path_traversal', description: 'fs.readFile()' },
+  { pattern: 'fs.promises.readFile($TAINTED)', type: 'path_traversal', description: 'fs.promises.readFile()' },
+  { pattern: 'fs.writeFile($TAINTED)', type: 'path_traversal', description: 'fs.writeFile()' },
+  { pattern: 'fs.writeFileSync($TAINTED)', type: 'path_traversal', description: 'fs.writeFileSync()' },
+  { pattern: 'fs.unlink($TAINTED)', type: 'path_traversal', description: 'fs.unlink()' },
+  { pattern: 'res.download($TAINTED)', type: 'path_traversal', description: 'Express res.download()' },
+  { pattern: 'vm.runInNewContext($TAINTED)', type: 'code_injection', description: 'vm.runInNewContext() call' },
+  { pattern: 'vm.runInThisContext($TAINTED)', type: 'code_injection', description: 'vm.runInThisContext() call' },
+  { pattern: 'new Function($TAINTED)', type: 'code_injection', description: 'new Function() call' },
+  { pattern: 'execFile($TAINTED)', type: 'command_injection', description: 'child_process.execFile' },
+  { pattern: 'spawn($TAINTED)', type: 'command_injection', description: 'child_process.spawn' },
+  { pattern: 'queryRawUnsafe($TAINTED)', type: 'sql_injection', description: 'Prisma $queryRawUnsafe' },
+  { pattern: 'executeRawUnsafe($TAINTED)', type: 'sql_injection', description: 'Prisma $executeRawUnsafe' },
+];
+
 const LANGUAGES: LanguageConfig[] = [
   {
     id: 'javascript',
@@ -36,6 +70,7 @@ const LANGUAGES: LanguageConfig[] = [
       { pattern: 'res.sendFile($TAINTED)', type: 'path_traversal', description: 'Express res.sendFile()' },
       { pattern: 'fs.readFile($TAINTED)', type: 'path_traversal', description: 'fs.readFile()' },
       { pattern: 'fs.readFileSync($TAINTED)', type: 'path_traversal', description: 'fs.readFileSync()' },
+      ...JS_TS_EXTRA_SINKS,
     ],
     sanitizers: [
       { pattern: 'encodeURIComponent($X)', cleanses: ['xss', 'open_redirect'], description: 'URL encoding' },
@@ -80,6 +115,7 @@ const LANGUAGES: LanguageConfig[] = [
       { pattern: 'res.sendFile($TAINTED)', type: 'path_traversal', description: 'Express res.sendFile()' },
       { pattern: 'fs.readFile($TAINTED)', type: 'path_traversal', description: 'fs.readFile()' },
       { pattern: 'fs.readFileSync($TAINTED)', type: 'path_traversal', description: 'fs.readFileSync()' },
+      ...JS_TS_EXTRA_SINKS,
     ],
     sanitizers: [
       { pattern: 'encodeURIComponent($X)', cleanses: ['xss', 'open_redirect'], description: 'URL encoding' },

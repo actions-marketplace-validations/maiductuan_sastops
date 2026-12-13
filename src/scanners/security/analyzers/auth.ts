@@ -263,6 +263,37 @@ const AUTH_PATTERNS: AuthPattern[] = [
     cwe: ['CWE-1004'],
   },
 
+  // ── JWT verification weaknesses ──
+  {
+    regex: /\balgorithms\s*:\s*\[[^\]]*['"]none['"]/i,
+    message: 'JWT verification allows the "none" algorithm – tokens can be forged without a signature',
+    severity: 'critical',
+    confidence: 'high',
+    subcategory: 'jwt',
+    ruleId: 'SEC-AUTH-002',
+    cwe: ['CWE-347'],
+  },
+  {
+    regex: /\bignoreExpiration\s*:\s*true\b/,
+    message: 'JWT expiration check disabled (ignoreExpiration: true) – stolen tokens never expire',
+    severity: 'medium',
+    confidence: 'high',
+    subcategory: 'jwt',
+    ruleId: 'SEC-AUTH-002',
+    cwe: ['CWE-613'],
+  },
+
+  // ── Express res.cookie for session/auth cookie without options ──
+  {
+    regex: /\bres\.cookie\s*\(\s*['"](?:session|sess|sid|token|auth|jwt|access_token|refresh_token)[\w-]*['"]\s*,\s*(?:[^,()]|\([^()]*\))+\)/i,
+    message: 'Session/auth cookie set without options – add httpOnly: true, secure: true and sameSite',
+    severity: 'medium',
+    confidence: 'medium',
+    subcategory: 'session',
+    ruleId: 'SEC-AUTH-003',
+    cwe: ['CWE-1004', 'CWE-614'],
+  },
+
   // ── Non-constant-time secret / master key comparison (Timing Attack) ──
   {
     regex: /\b(?:masterKey|adminKey|internalSecret|apiSecret|webhookSecret|secretKey|adminPassword|ADMIN_SECRET_KEY|ADMIN_PASSWORD|INTERNAL_SECRET|API_SECRET|WEBHOOK_SECRET)\b\s*===?\s*(?!null\b|undefined\b|""|''|true\b|false\b)\S+|\S+\s*===?\s*\b(?:masterKey|adminKey|internalSecret|apiSecret|webhookSecret|secretKey|adminPassword|ADMIN_SECRET_KEY|ADMIN_PASSWORD|INTERNAL_SECRET|API_SECRET|WEBHOOK_SECRET)\b/i,

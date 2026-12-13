@@ -91,7 +91,7 @@ const XSS_PATTERNS: XSSPattern[] = [
   },
   {
     // EJS: <%- variable %>  (unescaped output)
-    regex: /<%[-=]\s*(?:req|request|params|query|body|args|input|user|data)\b[^%]*%>/i,
+    regex: /<%-\s*(?:req|request|params|query|body|args|input|user|data)\b[^%]*%>/i,
     message: 'Unescaped EJS output with user-controlled data',
     severity: 'high',
     confidence: 'high',
@@ -448,6 +448,21 @@ export function analyzeXSS(context: ScanFileContext): Finding[] {
         if (!hasPythonWebFramework) {
           continue;
         }
+      }
+
+      // Reflected-XSS via HTML concatenation/templates only matters when request data can reach the response.
+      // Skip when no request-derived value appears near the response call (static markup, DB rows, constants).
+      if (
+        pattern.subcategory === 'reflected-xss' &&
+        (context.language === 'javascript' || context.language === 'typescript') &&
+        /HTML (?:string concatenation|template literal)|Dynamic HTML template literal/.test(pattern.message)
+      ) {
+        const srcLines = content.split('\n');
+        const win = srcLines.slice(Math.max(0, match.line - 41), Math.min(srcLines.length, match.line + 5)).join('\n');
+        const hasRequestData =
+          /\b(?:req|request|ctx)\.(?:body|query|params|headers|cookies|param|get|url|originalUrl|path|hostname)\b/.test(win) ||
+          /=\s*(?:req|request)\s*[;,)]/.test(win);
+        if (!hasRequestData) continue;
       }
 
       // Skip low severity DOM source warnings on safe/common usages

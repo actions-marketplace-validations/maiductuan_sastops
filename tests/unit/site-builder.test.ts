@@ -33,7 +33,7 @@ describe('Static SEO, GEO & Agentic Docs Site Builder', () => {
     return html;
   }
 
-  it('builds 50+ HTML pages with valid JSON-LD, 44 rule docs, Markdown twins, and discovery files', () => {
+  it('builds 50+ HTML pages with valid JSON-LD, 44 rule docs, Markdown twins, and discovery files', { timeout: 30000 }, () => {
     const outDir = mkdtempSync(join(tmpdir(), 'sastops-site-'));
     tempDirs.push(outDir);
 

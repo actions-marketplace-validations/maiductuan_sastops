@@ -514,6 +514,13 @@ function detectSecretPattern(source: string, filePath: string, pattern: SecretPa
         continue;
       }
     }
+    // Skip TypeScript type annotations / string-literal unions, e.g. `credential: 'username' | 'password'`
+    {
+      const afterMatch = match.lineContent.slice(match.column - 1 + match.match.length);
+      if (/^\s*\|(?!\|)/.test(afterMatch) || /(?<!\|)\|\s*$/.test(match.lineContent.slice(0, match.column - 1))) {
+        continue;
+      }
+    }
     // Skip DOM element ID / CSS selector mappings (e.g. inpLoginPassword: 'inp-login-password')
     if (/\b(?:inp|btn|el|lbl|txt|form|dom)[A-Z_]\w*\s*[:=]\s*["'][a-z0-9_-]+["']/i.test(match.match)) {
       continue;

@@ -156,6 +156,31 @@ export function analyzeTimeoutResilience(context: ScanFileContext): Finding[] {
       });
     }
 
+    const isDevTooling = /(?:^|[\\/])(?:sandbox|playgrounds?|demos?|docs?|gulpfile|Gruntfile)(?:[\\/.]|$)/i.test(filePath);
+    if (!isDevTooling && !isFrontendPath(filePath) && !/\baxios\.defaults\.timeout\b|\bgot\.extend\s*\(/.test(content)) {
+      const directCallMatches = matchPattern(
+        content,
+        /\b(?:axios\.(?:get|post|put|patch|delete|head|request)|got(?:\.(?:get|post|put|patch|delete))?|needle(?:\.(?:get|post|put|patch|delete))?|superagent\.(?:get|post|put|patch|delete))\s*\(/g,
+      );
+      for (const m of directCallMatches) {
+        if (shouldSkipMatch(context, m.line, m.column, m.lineContent)) continue;
+        const win = getParenCallWindow(lines, m.line, 6);
+        if (/\b(?:timeout|signal|open_timeout|response_timeout|read_timeout)\b/.test(win)) continue;
+        pushFinding({
+          ruleId: 'OPS-RES-001',
+          line: m.line,
+          column: m.column,
+          severity: 'medium',
+          subcategory: 'missing-timeout',
+          title: 'Outbound HTTP Call Without Timeout',
+          message:
+            'Server-side HTTP call (axios/got/needle/superagent) without a timeout can hang indefinitely when the upstream stalls.',
+          cwe: ['CWE-400', 'CWE-1088'],
+          fixDescription: 'Pass an explicit timeout (e.g., { timeout: 5000 } or got { timeout: { request: 5000 } }).',
+        });
+      }
+    }
+
     if (!isFrontendPath(filePath)) {
       const fetchMatches = matchPattern(content, /\bfetch\s*\(\s*['"`]https?:\/\//g);
       for (const m of fetchMatches) {

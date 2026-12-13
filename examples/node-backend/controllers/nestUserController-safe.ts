@@ -18,7 +18,7 @@ export class NestUserControllerSafe {
     if (!url.startsWith('https://api.trusted.com/')) {
       throw new BadRequestException('Invalid target domain');
     }
-    const response = await axios.get(url);
+    const response = await axios.get(url, { timeout: 5000 });
     return response.data;
   }
 }

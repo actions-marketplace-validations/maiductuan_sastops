@@ -6,6 +6,28 @@ import type { ScanFileContext } from '../../../types/scanner.js';
 import { getScopeAtLine } from '../../../core/code-model.js';
 import { createFinding, extractSnippet, matchPattern, isInCommentOrString, isPatternDefinitionContext, isInSafeASTContext, isSafeSqlInterpolation } from '../../base-scanner.js';
 
+// ─── Prototype Pollution & RegExp Injection (JS/TS) ────────────────────────
+
+/** Deep-merge helpers fed directly with request data can pollute Object.prototype */
+const PROTOTYPE_POLLUTION_PATTERNS: Array<{ regex: RegExp; message: string }> = [
+  {
+    regex: /\b(?:_|lodash)\.(?:merge|mergeWith|defaultsDeep|set|setWith|zipObjectDeep)\s*\([^;\n]*\breq\.(?:body|query|params)\b/,
+    message: 'Deep merge/set of request data can pollute Object.prototype (prototype pollution) – validate keys or use a schema',
+  },
+  {
+    regex: /(?<![\w.])(?:merge|deepmerge|deepMerge|defaultsDeep|extend)\s*\(\s*\{\s*\}\s*,\s*req\.(?:body|query|params)\b/,
+    message: 'Deep merge of request data into an object can pollute Object.prototype – reject __proto__/constructor/prototype keys',
+  },
+];
+
+/** new RegExp() built from request data enables ReDoS and regex injection */
+const REGEXP_INJECTION_PATTERNS: Array<{ regex: RegExp; message: string }> = [
+  {
+    regex: /\bnew\s+RegExp\s*\(\s*[^)]*\breq\.(?:body|query|params)\b/,
+    message: 'RegExp built from request data – attacker can inject a catastrophic pattern (ReDoS). Escape the input or use string matching',
+  },
+];
+
 // ─── SQL Injection Detection ───────────────────────────────────────────────
 
 /** Patterns that indicate SQL injection via string concatenation */
@@ -428,6 +450,41 @@ export function analyzeInjection(context: ScanFileContext): Finding[] {
       references: ['https://owasp.org/www-project-web-security-testing-guide/latest/4-Web_Application_Security_Testing/07-Input_Validation_Testing/05.6-Testing_for_NoSQL_Injection'],
     },
   }));
+
+  // Run prototype pollution detection (JS/TS)
+  if (context.language === 'javascript' || context.language === 'typescript') {
+    findings.push(...detectPatterns(context, PROTOTYPE_POLLUTION_PATTERNS, {
+      ruleId: 'SEC-INJ-008',
+      category: 'injection',
+      subcategory: 'prototype-pollution',
+      title: 'Prototype Pollution via Deep Merge',
+      severity: 'high',
+      confidence: 'medium',
+      cwe: ['CWE-1321'],
+      owasp: ['A03:2021'],
+      tags: ['prototype-pollution', 'javascript'],
+      fix: {
+        description: 'Do not deep-merge untrusted objects. Validate with a schema, drop __proto__/constructor/prototype keys, or use Object.create(null) targets.',
+        references: ['https://cheatsheetseries.owasp.org/cheatsheets/Prototype_Pollution_Prevention_Cheat_Sheet.html'],
+      },
+    }));
+
+    findings.push(...detectPatterns(context, REGEXP_INJECTION_PATTERNS, {
+      ruleId: 'SEC-INJ-009',
+      category: 'injection',
+      subcategory: 'regexp-injection',
+      title: 'RegExp Injection / ReDoS from Request Data',
+      severity: 'high',
+      confidence: 'high',
+      cwe: ['CWE-1333', 'CWE-400'],
+      owasp: ['A03:2021'],
+      tags: ['redos', 'regex', 'injection'],
+      fix: {
+        description: 'Escape user input before building a RegExp (escape-string-regexp) or use String.includes/indexOf.',
+        references: ['https://owasp.org/www-community/attacks/Regular_expression_Denial_of_Service_-_ReDoS'],
+      },
+    }));
+  }
 
   return findings;
 }
