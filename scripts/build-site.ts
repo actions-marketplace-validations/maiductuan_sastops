@@ -1,6 +1,7 @@
 import { mkdirSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
 import { dirname, join, resolve } from 'node:path';
 import yaml from 'js-yaml';
+import { Resvg } from '@resvg/resvg-js';
 
 export interface SiteRulePattern {
   regex?: string;
@@ -181,7 +182,7 @@ function normalizeUrl(baseUrl: string, path: string): string {
 
 function renderHtmlPage(opts: RenderPageOptions): string {
   const canonicalUrl = normalizeUrl(opts.baseUrl, opts.canonicalPath);
-  const ogImageUrl = normalizeUrl(opts.baseUrl, '/og-image.svg');
+  const ogImageUrl = normalizeUrl(opts.baseUrl, '/og-image.png');
   const mdLinkTag = opts.markdownTwinPath
     ? `\n  <link rel="alternate" type="text/markdown" href="${escapeHtml(normalizeUrl(opts.baseUrl, opts.markdownTwinPath))}">`
     : '';
@@ -198,6 +199,7 @@ function renderHtmlPage(opts: RenderPageOptions): string {
   <meta name="description" content="${escapeHtml(opts.description)}">
   <meta name="author" content="${escapeHtml(AUTHOR_NAME)}">
   <meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large">
+  <meta name="google-site-verification" content="xIMxloT-97HoP4I0Q-RdoerPJ5hhyt8ljItLZ86exp4">
   <link rel="canonical" href="${escapeHtml(canonicalUrl)}">${mdLinkTag}
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="SastOps">
@@ -1107,6 +1109,10 @@ npx tsx scripts/benchmark.ts --suite=repos --lang=javascript,python,go --tools=s
 </svg>
 `;
   writeOut(outDir, 'og-image.svg', ogSvg);
+  // Social crawlers (Facebook, LinkedIn, X, Slack, Discord) do not render SVG og:image; emit a PNG too.
+  const ogPng = new Resvg(ogSvg, { font: { loadSystemFonts: true, defaultFontFamily: 'DejaVu Sans' } }).render().asPng();
+  mkdirSync(outDir, { recursive: true });
+  writeFileSync(join(outDir, 'og-image.png'), ogPng);
 
   const notFoundHtml = renderHtmlPage({
     title: 'Page Not Found — SastOps',
