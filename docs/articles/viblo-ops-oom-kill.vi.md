@@ -154,7 +154,7 @@ Mình chạy trên các bộ OWASP Benchmark nguyên bản, so khớp CWE nghiê
 | Benchmark | Số case | TPR | FPR | Điểm |
 |---|---|---|---|---|
 | OWASP BenchmarkJava v1.2 | 2.740 | 86,82% | 0,00% | +86,82% |
-| OWASP BenchmarkPython v0.1 | 1.230 | 71,93% | 0,83% | +71,10% |
+| OWASP BenchmarkPython v0.1 | 1.230 | 69,73% | 0,83% | +68,90% |
 
 Phương pháp và bộ chấm điểm nằm trong repo để bạn tự chạy lại: [benchmarks/METHODOLOGY.md](https://github.com/maiductuan/sastops/blob/main/benchmarks/METHODOLOGY.md).
 

@@ -8,7 +8,7 @@
 [![npm version](https://img.shields.io/npm/v/sastops.svg)](https://www.npmjs.com/package/sastops)
 [![Docs & AI-SEO Hub](https://img.shields.io/badge/Docs-sastops.github.io-teal)](https://maiductuan.github.io/sastops/)
 [![OWASP BenchmarkJava](https://img.shields.io/badge/OWASP%20BenchmarkJava-86.8%25%20Score%20(0%25%20FPR)-brightgreen)](https://owasp.org/www-project-benchmark/)
-[![OWASP BenchmarkPython](https://img.shields.io/badge/OWASP%20BenchmarkPython-71.1%25%20Score%20(0.8%25%20FPR)-brightgreen)](https://owasp.org/www-project-benchmark/)
+[![OWASP BenchmarkPython](https://img.shields.io/badge/OWASP%20BenchmarkPython-68.9%25%20Score%20(0.8%25%20FPR)-brightgreen)](https://owasp.org/www-project-benchmark/)
 [![GitHub Marketplace](https://img.shields.io/badge/GitHub%20Marketplace-SastOps%20Action-blue?logo=githubactions&logoColor=white)](https://github.com/marketplace/actions/deepscan-sast-secrets-cve-oom-scanner)
 [![License: Apache-2.0](https://img.shields.io/badge/License-Apache_2.0-blue.svg)](https://opensource.org/licenses/Apache-2.0)
 [![Node.js](https://img.shields.io/badge/Node.js-20+-green.svg)](https://nodejs.org)
@@ -328,7 +328,7 @@ Executed directly on the repository roots with `sastops scan <repo> --security -
 | Benchmark Suite | Test Cases (Pos / Neg) | Scan Time | Avg TPR (Recall) | **Avg FPR** | **OWASP Score (TPR − FPR)** | Micro Precision | Micro F1 |
 | :--- | :---: | ---: | :---: | :---: | :---: | :---: | :---: |
 | **[OWASP BenchmarkJava v1.2](https://github.com/OWASP-Benchmark/BenchmarkJava)** | 2,740 (1,415 / 1,325) | **26.8s** | **86.82%** | **0.00%** *(0 / 1,325 FP)* | **+86.82%** | **100.00%** | **93.93%** |
-| **[OWASP BenchmarkPython v0.1](https://github.com/OWASP-Benchmark/BenchmarkPython)** | 1,230 (452 / 778) | **6.3s** | **71.93%** | **0.83%** *(13 / 778 FP)* | **+71.10%** | **96.41%** | **85.75%** |
+| **[OWASP BenchmarkPython v0.1](https://github.com/OWASP-Benchmark/BenchmarkPython)** | 1,230 (452 / 778) | **6.3s** | **69.73%** | **0.83%** *(13 / 778 FP)* | **+68.90%** | **96.37%** | **85.19%** |
 
 <details>
 <summary><b>Click to expand OWASP BenchmarkJava v1.2 & BenchmarkPython v0.1 Per-Category Scorecards</b></summary>
@@ -359,7 +359,7 @@ Executed directly on the repository roots with `sastops scan <repo> --security -
 | **Weak Randomness (`weakrand`)** | CWE-330 | 99 | 227 | 99 | 0 | 0 | 227 | **100.0%** | **0.0%** | **+100.0%** |
 | **XML External Entity (`xxe`)** | CWE-611 | 8 | 20 | 7 | 1 | 0 | 20 | **87.5%** | **0.0%** | **+87.5%** |
 | **Open Redirect (`redirect`)** | CWE-601 | 13 | 21 | 10 | 3 | 0 | 21 | **76.9%** | **0.0%** | **+76.9%** |
-| **Command Injection (`cmdi`)** | CWE-78 | 13 | 7 | 9 | 4 | 0 | 7 | **69.2%** | **0.0%** | **+69.2%** |
+| **Command Injection (`cmdi`)** | CWE-78 | 13 | 7 | 5 | 8 | 0 | 7 | **38.5%** | **0.0%** | **+38.5%** |
 | **Code Injection (`codeinj`)** | CWE-94 | 20 | 33 | 13 | 7 | 0 | 33 | **65.0%** | **0.0%** | **+65.0%** |
 | **LDAP Injection (`ldapi`)** | CWE-90 | 16 | 13 | 10 | 6 | 0 | 13 | **62.5%** | **0.0%** | **+62.5%** |
 | **Trust Boundary (`trustbound`)** | CWE-501 | 18 | 19 | 11 | 7 | 0 | 19 | **61.1%** | **0.0%** | **+61.1%** |
@@ -368,7 +368,7 @@ Executed directly on the repository roots with `sastops scan <repo> --security -
 | **Path Traversal (`pathtraver`)** | CWE-22 | 65 | 103 | 34 | 31 | 0 | 103 | **52.3%** | **0.0%** | **+52.3%** |
 | **Cross-Site Scripting (`xss`)** | CWE-79 | 31 | 58 | 18 | 13 | 2 | 56 | **58.1%** | **3.4%** | **+54.6%** |
 | **XPath Injection (`xpathi`)** | CWE-643 | 51 | 135 | 30 | 21 | 11 | 124 | **58.8%** | **8.1%** | **+50.7%** |
-| **OVERALL (Macro / Official)** | **14 CWEs** | **452** | **778** | **349** | **103** | **13** | **765** | **71.93%** | **0.83%** | **+71.10%** |
+| **OVERALL (Macro / Official)** | **14 CWEs** | **452** | **778** | **345** | **107** | **13** | **765** | **69.73%** | **0.83%** | **+68.90%** |
 
 </details>
 

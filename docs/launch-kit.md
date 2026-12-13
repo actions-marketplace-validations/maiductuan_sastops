@@ -27,7 +27,7 @@ What is actually inside (and honest limitations):
 
 Independent OWASP Benchmark numbers (raw evaluation, strict CWE matching):
 - OWASP BenchmarkJava v1.2 (2,740 cases): 86.82% TPR, 0.00% FPR (+86.82% Youden score) in 26.8s
-- OWASP BenchmarkPython v0.1 (1,230 cases): 71.93% TPR, 0.83% FPR (+71.10% Youden score) in 6.3s
+- OWASP BenchmarkPython v0.1 (1,230 cases): 69.73% TPR, 0.83% FPR (+68.90% Youden score) in 6.3s
 
 Reproducible benchmark suite (commit-pinned 39-repo corpus + CodeQL/Semgrep/Trivy/Gitleaks harness + OWASP SARIF scorer):
 https://github.com/maiductuan/sastops/blob/main/benchmarks/METHODOLOGY.md
@@ -56,7 +56,7 @@ I built **SastOps** (`npx sastops scan .`) to combine SAST, secrets detection, l
 
 ### Independent Ground-Truth Results (Unmodified OWASP Benchmarks)
 - **OWASP BenchmarkJava v1.2 (2,740 cases):** 86.82% TPR, **0.00% FPR** (+86.82% Youden Score) in 26.8s
-- **OWASP BenchmarkPython v0.1 (1,230 cases):** 71.93% TPR, **0.83% FPR** (+71.10% Youden Score) in 6.3s
+- **OWASP BenchmarkPython v0.1 (1,230 cases):** 69.73% TPR, **0.83% FPR** (+68.90% Youden Score) in 6.3s
 
 ### Where Competitors Still Win
 CodeQL builds a full relational database and beats zero-build scanners on deep multi-hop compiled inter-procedural flows (Java/C++/C#). Semgrep has a much larger community rule library across 30+ AST languages. SastOps targets teams wanting one fast zero-build CLI that covers SAST + lockfile CVEs + `--ops` OOM/timeout checks out of the box.
