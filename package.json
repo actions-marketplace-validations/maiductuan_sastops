@@ -1,6 +1,6 @@
 {
   "name": "sastops",
-  "version": "2.0.1",
+  "version": "2.0.2",
   "description": "Open-source security & code quality scanner - combines SAST, SCA/CVE, and secrets detection in a single CLI tool",
   "type": "module",
   "main": "dist/index.js",
